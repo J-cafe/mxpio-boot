@@ -30,18 +30,18 @@ public class SecurityDecisionManagerImpl implements SecurityDecisionManager {
 
 	@Autowired
 	private List<SecurityMetadataSource> securityMetadataSources;
-	
+
 	@Autowired
 	private AccessDecisionManager accessDecisionManager;
-	
+
 	@Autowired
 	private UserDetailsService userDetailsService;
-	
+
 	@Override
 	public boolean decide(Resource resource) {
 		return decide(null, resource);
 	}
-	
+
 	@Override
 	public boolean decide(String username, Resource resource) {
 		if (resource != null) {
@@ -54,7 +54,7 @@ public class SecurityDecisionManagerImpl implements SecurityDecisionManager {
 			try {
 				accessDecisionManager.decide(authentication, resource, attributes);
 			} catch (AccessDeniedException | InsufficientAuthenticationException e) {
-				log.error(e.getMessage()+ ":" + resource.getResourceType()+":"+resource.getId());
+				log.debug("{}:{}:{}",e.getMessage(),resource.getResourceType(),resource.getId());
 				return false;
 			}
 
