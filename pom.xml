@@ -27,6 +27,7 @@
 		<mxpio.version>4.0.0-beta.2</mxpio.version>
 		<java.version>25</java.version>
 		<maven-jar-plugin.version>3.1.1</maven-jar-plugin.version>
+		<commons-lang3.version>3.20.0</commons-lang3.version>
 	</properties>
 	<modules>
 		<module>mxpio-dependencies</module>
