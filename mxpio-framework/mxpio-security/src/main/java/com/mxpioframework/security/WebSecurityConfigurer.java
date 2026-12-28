@@ -131,7 +131,7 @@ public class WebSecurityConfigurer{
                 .cors(Customizer.withDefaults())
                 .csrf(AbstractHttpConfigurer::disable)
                 .sessionManagement(s->s.sessionCreationPolicy(SessionCreationPolicy.STATELESS))
-                .authorizeHttpRequests(p->p.requestMatchers(mergeAnonymous()).permitAll().requestMatchers(Constants.SWAGGER_WHITELIST).permitAll().requestMatchers(Constants.MULTITENANT_WHITELIST).permitAll().anyRequest().authenticated())
+                .authorizeHttpRequests(p->p.requestMatchers(mergeAnonymous()).permitAll().requestMatchers(Constants.SWAGGER_WHITELIST).permitAll().requestMatchers(Constants.MULTITENANT_WHITELIST).permitAll().requestMatchers(Constants.MCP_WHITELIST).permitAll().anyRequest().authenticated())
                 .exceptionHandling(p->p.authenticationEntryPoint(new MxpioAuthenticationEntryPoint()).accessDeniedHandler(new MxpioAccessDeniedHandler()))
                 .addFilterAt(jwtLoginFilter(authenticationManager(httpSecurity)), UsernamePasswordAuthenticationFilter.class)
                 .addFilterAfter(jwtTokenFilter, LoginFilter.class)
